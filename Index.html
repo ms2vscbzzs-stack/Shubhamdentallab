@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Dental Lab | Next-Gen Dental Prosthetics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0d12;
+            --card-bg: rgba(22, 28, 36, 0.7);
+            --gold-accent: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            --text-main: #f0f4f8;
+            --text-sub: #94a3b8;
+            --border-glow: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 6%;
+            background: rgba(10, 13, 18, 0.9);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-btn-nav {
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 8px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-nav:hover {
+            background: var(--gold-accent);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 6% 3rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.08) 0%, rgba(10, 13, 18, 0) 70%);
+        }
+
+        .legacy-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--gold-accent);
+            padding-bottom: 4px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1rem;
+        }
+
+        /* Founder Banner */
+        .founder-card {
+            margin: 2rem 6%;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .founder-card h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .founder-title {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin: 4rem 0 2rem;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tech & Service Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 0 6%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card-content p {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin: 4rem 6% 2rem;
+            background: linear-gradient(180deg, rgba(22, 28, 36, 0.9) 0%, rgba(10, 13, 18, 1) 100%);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .phone-link {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0.8rem 0;
+            letter-spacing: 1px;
+        }
+
+        .address-box {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SHUBHAM</div>
+        <a href="tel:9416362661" class="cta-btn-nav">Contact Lab</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="legacy-tag">Established 1999 • Karnal</div>
+        <h1>NEXT-GEN PRECISION.<br>UNCOMPROMISED LUXURY.</h1>
+        <p>Providing state-of-the-art CAD/CAM milled crowns, premium Zirconia, and precision prosthetics engineered with military-grade accuracy.</p>
+    </section>
+
+    <!-- Founder Highlight -->
+    <div class="founder-card">
+        <h2>BHIM SINGH</h2>
+        <div class="founder-title">Ex Nb/Sub/DT Army Dental Corps</div>
+        <p style="color: var(--text-sub); font-size: 0.9rem; max-width: 500px; margin: 0 auto;">
+            Founded in 1999 with a commitment to high-precision restorative craftsmanship and technological innovation.
+        </p>
+    </div>
+
+    <!-- High-Tech Equipment & Services Section -->
+    <div class="section-title"><span>HIGH-TECH</span> CAPABILITIES</div>
+
+    <div class="grid-container">
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="CAD/CAM Milling" class="card-img">
+            <div class="card-content">
+                <h3>Micron-Level CAD/CAM Milling</h3>
+                <p>Digital workflow ensuring flawless margins and optimal fit for PFM and full-coverage restorations.</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Zirconia Crown" class="card-img">
+            <div class="card-content">
+                <h3>Zr Crowns & Bridges</h3>
+                <p>Monolithic ultra-translucent zirconia delivering unmatched aesthetics and exceptional flexural strength.</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" alt="3D Printed Retainer" class="card-img">
+            <div class="card-content">
+                <h3>3D Printed Ortho Retainers</h3>
+                <p>Crystal-clear digital aligners and retainers engineered for perfect retention and comfortable patient wear.</p>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Dentures" class="card-img">
+            <div class="card-content">
+                <h3>Cast Partial & Acrylic Dentures</h3>
+                <p>Biomechanically engineered removable prosthetics delivering natural aesthetics and comfort.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact & Location -->
+    <section class="contact-section">
+        <h2 style="font-family: 'Cinzel', serif; font-size: 1.6rem; margin-bottom: 1rem;">DIRECT CONTACT</h2>
+        
+        <p style="color: var(--text-sub); font-size: 0.85rem;">FOUNDER & MAIN LINE</p>
+        <a href="tel:9416362661" class="phone-link">+91 94163 62661</a>
+
+        <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 1rem;">LAB SUPPORT</p>
+        <a href="tel:9467907712" class="phone-link">+91 94679 07712</a>
+
+        <div class="address-box">
+            <strong style="color: var(--text-main);">Shubham Dental Lab</strong><br>
+            Near Police Chowki, Sector-9,<br>
+            Karnal, Haryana
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Shubham Dental Lab. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
